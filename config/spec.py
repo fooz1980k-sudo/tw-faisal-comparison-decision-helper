@@ -3,14 +3,14 @@ use_repo("tw-faisal-comparison-decision-helper")
 ML = {"price": "السعر", "rating": "التقييم", "discount": "الخصم", "popular": "الطلب عليه (المبيعات)", "reviews": "عدد المراجعات", "stock": "التوفر"}
 M = lambda off=(): [SW(f"m_{k}", f"قارن بـ: {v}", k not in off) for k, v in ML.items()]
 W = lambda d: [NUM(f"w_{k}", f"وزن «{v}» الافتراضي", d.get(k, 2), 0, 5) for k, v in ML.items()]
-cmp_ = dict(title="فيصل · مقارنة بأولوياتك", icon="sicon-sliders", name="faisal-compare", fields=HEAD("فيصل يقارن", "حرّك أولوياتك… ونقول لك الأنسب", "حدد وش يهمك أكثر: السعر أو التقييم أو الخصم، والترشيح يتغيّر معك فوراً") + SRC("best_selling", 3, 4) + [
+cmp_ = dict(title="فيصل · مقارنة بأولوياتك", icon="sicon-tune", name="faisal-compare", fields=HEAD("فيصل يقارن", "حرّك أولوياتك… ونقول لك الأنسب", "حدد وش يهمك أكثر: السعر أو التقييم أو الخصم، والترشيح يتغيّر معك فوراً") + SRC("best_selling", 3, 4) + [
     SW("sliders", "🧠 أشرطة أولويات يحركها العميل", True), SW("remember", "🧠 تذكّر أولويات العميل في زيارته القادمة", True), SW("show_score", "نسبة التطابق", True), SW("show_reason", "سبب الترشيح بلغة بسيطة", True), SW("highlight", "تمييز الأفضل في كل صف", True),
     T("win_label", "شارة الفائز", "الأنسب لك", mx=30), T("corner_label", "عنوان العمود الأول", "أولوياتك تقرر", mx=40),
     COLL("specs", "صفوف مواصفات إضافية (القيمة 1 = المنتج الأول …)", [T("label", "اسم المواصفة", mx=40), T("v1", "قيمة المنتج 1", mx=60), T("v2", "قيمة المنتج 2", mx=60), T("v3", "قيمة المنتج 3", mx=60), T("v4", "قيمة المنتج 4", mx=60)], [], mx=15, item="مواصفة")] + M(("reviews", "stock")) + W({"price": 3, "rating": 3}) + DESIGN())
 pick = dict(title="فيصل · اختر وقارن", icon="sicon-check-circle", name="faisal-picker", fields=HEAD("اختر وقارن", "محتار بينهم؟ قارن بنفسك", "اختر حتى 3 منتجات وشوف الفرق بينها في جدول واحد") + SRC("best_selling", 8, 16) + [
     NUM("max_pick", "أقصى عدد للمقارنة", 3, 2, 4), SW("preselect_seen", "🧠 اختر تلقائياً ما شاهده العميل مؤخراً", True), SW("auto_open", "افتح المقارنة تلقائياً عند وجود اختيارات", True), SW("show_score", "نتيجة إجمالية", True), SW("quick_add", "زر إضافة في البطاقات", True),
     T("hint", "نص الإرشاد", "اختر المنتجات اللي تبي تقارنها بالضغط على ✓", mx=80), T("cta", "نص زر المقارنة", "قارن الآن", mx=30)] + M(("reviews",)) + W({"price": 3, "rating": 3, "discount": 1, "popular": 1, "reviews": 1, "stock": 1}) + DESIGN())
-duel = dict(title="فيصل · وجهاً لوجه", icon="sicon-swap-horizontal", name="faisal-duel", fields=HEAD("وجهاً لوجه", "أيهما يناسبك؟", "مقارنة مباشرة بالأرقام الحقيقية: السعر والتقييم والخصم") + SRC("best_selling", 2, 2)[:2] + [
+duel = dict(title="فيصل · وجهاً لوجه", icon="sicon-swap-stroke", name="faisal-duel", fields=HEAD("وجهاً لوجه", "أيهما يناسبك؟", "مقارنة مباشرة بالأرقام الحقيقية: السعر والتقييم والخصم") + SRC("best_selling", 2, 2)[:2] + [
     SW("same_category", "🧠 إذا اخترت منتجاً واحداً: اختر منافسه من نفس التصنيف تلقائياً", True), SW("show_verdict", "خلاصة «للتوفير» و«للأفضل»", True), T("vs_label", "نص الدائرة", "VS", ml=False, mx=6),
     T("saver_label", "عنوان خلاصة التوفير", "إذا يهمك التوفير", mx=40), T("best_label", "عنوان خلاصة الأفضل", "إذا تبي الأفضل إجمالاً", mx=40),
     COLL("rows", "صفوف مقارنة إضافية", [T("label", "المواصفة", mx=40), T("a", "قيمة المنتج الأول", mx=60), T("b", "قيمة المنتج الثاني", mx=60)], [], mx=12, item="صف")] + M(("stock",)) + DESIGN())
